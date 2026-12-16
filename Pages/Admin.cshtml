@@ -1,0 +1,6 @@
+﻿@page
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Administrator")]
+@inject Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser> Users
+
+<h1>Administrator dashboard</h1>
+<p>Registered accounts: @System.Linq.Queryable.Count(Users.Users)</p>

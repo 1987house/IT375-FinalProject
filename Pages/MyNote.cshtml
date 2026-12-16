@@ -1,0 +1,18 @@
+﻿@page
+@model NorthgateTeamNotes.Pages.MyNoteModel
+
+<h1>My saved note</h1>
+@if (Model.Note is null)
+{
+    <p>No saved note.</p>
+}
+else
+{
+    <p>@Model.Note</p>
+    <form method="post">
+        <label><input asp-for="ConfirmDelete" /> Yes, delete my note</label>
+        <span asp-validation-for="ConfirmDelete" class="text-danger"></span>
+        <button type="submit" class="btn btn-danger">Delete note</button>
+    </form>
+}
+<a asp-page="/Notes">Back to Notes</a>
